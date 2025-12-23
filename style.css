@@ -1,0 +1,100 @@
+:root {
+    --bg-color: #151522;
+    --tree-green: #2d6a4f;
+    --tree-light: #52b788;
+    --gold: #ffd700;
+    --glow-color: rgba(255, 215, 0, 0.6);
+    --text-color: #f0ebd8;
+    --font-romantic: 'Great Vibes', cursive;
+    --font-heading: 'Playfair Display', serif;
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-color);
+    font-family: var(--font-heading);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+svg {
+    width: 60%;
+    /* Made smaller as requested */
+    height: 60%;
+    visibility: hidden;
+    overflow: visible;
+    /* Allow text/image to spill out if needed */
+}
+
+/* Controls */
+.controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+}
+
+button {
+    background: transparent;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    font-size: 1.5rem;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: var(--gold);
+    color: var(--bg-color);
+    box-shadow: 0 0 15px var(--gold);
+}
+
+.endMessage {
+    font-family: var(--font-romantic);
+    text-align: center;
+    color: white;
+    opacity: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    /* Circle shape - basic romantic style */
+    object-fit: cover;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 20px var(--glow-color);
+    /* Glowing aura */
+    margin-bottom: 10px;
+    /* Heart shape clip-path alternative if preferred: 
+    clip-path: path('M12 4.248c-3.148-5.402-12-3.825-12 2.944 0 4.661 5.571 9.427 12 15.808 6.43-6.381 12-11.147 12-15.808 0-6.792-8.875-8.306-12-2.944z'); 
+    but border-radius 50% is safer for arbitrary images */
+}
+
+.endMessage h1 {
+    font-size: 4rem;
+    margin: 0;
+    color: var(--text-color);
+    text-shadow: 0 0 10px var(--glow-color), 0 0 20px var(--gold);
+}
+
+.endMessage p {
+    font-size: 2.5rem;
+    margin: 5px 0 0;
+    color: var(--gold);
+    text-shadow: 0 0 5px var(--glow-color);
+}
